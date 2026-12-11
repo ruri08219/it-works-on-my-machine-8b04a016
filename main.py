@@ -17,9 +17,11 @@ LINE = (
 
 
 def main():
+    # Gate guard: the entry must stay one line within the 200-char limit.
+    assert "\n" not in LINE and len(LINE) <= 200, "entry must be a single line within the gate"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(LINE + "\n")
 
 
 if __name__ == "__main__":
